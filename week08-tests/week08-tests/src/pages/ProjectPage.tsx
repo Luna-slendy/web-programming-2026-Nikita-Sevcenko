@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import ProjectList from "../components/ProjectList";
 import SectionHeading from "../components/SectionHeading";
@@ -7,6 +6,7 @@ import ProjectFilters, {
 } from "../components/ProjectFilters";
 import AddProjectForm from "../components/AddProjectForm";
 import type { LoadState, Project } from "../types";
+import { filterProjects } from "../projectFilter";
 
 interface ProjectsPageProps {
   projects: LoadState<Project[]>;
@@ -28,11 +28,7 @@ function ProjectsPage({
     projects.status === "success"
       ? {
           ...projects,
-          data: projects.data.filter(
-            (project) =>
-              projectFilter === "all" ||
-              project.status === projectFilter,
-          ),
+          data: filterProjects(projects.data, projectFilter),
         }
       : projects;
 

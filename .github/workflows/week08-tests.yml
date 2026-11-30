@@ -14,7 +14,7 @@ jobs:
     # Visas `run` komandas izpildās mapē week08-tests (uz `uses` soļiem tas neattiecas).
     defaults:
       run:
-        working-directory: week08-tests
+        working-directory: week08-tests/week08-tests
 
     steps:
       - name: Get the code

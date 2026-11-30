@@ -14,7 +14,7 @@ jobs:
     # Visas `run` komandas izpildās mapē week09-security (uz `uses` soļiem tas neattiecas).
     defaults:
       run:
-        working-directory: week09-security
+        working-directory: week09-security/week09-security
 
     steps:
       - name: Get the code

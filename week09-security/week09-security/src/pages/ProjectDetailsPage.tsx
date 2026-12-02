@@ -11,6 +11,7 @@ import {
   statusLabel,
 } from "../ProjectStyles";
 import type { LoadState, Project } from "../types";
+import { renderRichText } from "../richText";
 
 interface ProjectDetailsPageProps {
   projects: LoadState<Project[]>;
@@ -95,7 +96,7 @@ function ProjectDetailsPage({
         </h1>
 
         <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-[#6c7485]">
-          {project.description}
+          {renderRichText(project.description)}
         </p>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
